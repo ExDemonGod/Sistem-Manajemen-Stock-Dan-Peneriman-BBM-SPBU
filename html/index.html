@@ -42,7 +42,8 @@
             <button type="button" id="btn-show-forgot" class="form-link">Lupa Kata Sandi?</button>
           </div>
           <input id="login-password" class="input" type="password" placeholder="Masukkan kata sandi" required />
-          <p class="form-hint">Akun terkunci sementara 15 menit setelah 5x gagal login.</p>
+          <!-- [T-20] Kunci login berlaku per akun (bukan global) -->
+          <p class="form-hint">Akun terkunci sementara 15 menit setelah 5x gagal login (dihitung per akun).</p>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Masuk</button>
       </form>
@@ -77,8 +78,8 @@
         <button type="button" id="btn-back-login" class="btn btn-secondary btn-block mt-12">Kembali ke Login</button>
       </form>
 
-      <!-- Chip Akses Cepat Demo -->
-      <div class="login-demo">
+      <!-- [T-19] Chip Akses Cepat Demo — hanya tampil jika DEMO_MODE = true (hapus sebelum produksi) -->
+      <div id="login-demo-panel" class="login-demo">
         <span class="caption-label">Akses Cepat Demo (Kata sandi: spbu2026)</span>
         <div class="demo-chip-grid">
           <button type="button" class="demo-chip" data-demo-user="pemilik@spbu.id">
@@ -123,12 +124,16 @@
       <nav id="sidebar-nav" class="nav-list"></nav>
 
       <div class="sidebar-footer">
-        <div class="caption-label">Mode Demo Status UI</div>
-        <div class="demo-state-group">
-          <button type="button" class="demo-state-btn active" data-ui-mode="normal">Normal</button>
-          <button type="button" class="demo-state-btn" data-ui-mode="loading">Loading</button>
-          <button type="button" class="demo-state-btn" data-ui-mode="empty">Empty</button>
+        <!-- [T-19] Mode Demo Status UI disembunyikan jika DEMO_MODE = false -->
+        <div id="demo-state-wrapper">
+          <div class="caption-label">Mode Demo Status UI</div>
+          <div class="demo-state-group">
+            <button type="button" class="demo-state-btn active" data-ui-mode="normal">Normal</button>
+            <button type="button" class="demo-state-btn" data-ui-mode="loading">Loading</button>
+            <button type="button" class="demo-state-btn" data-ui-mode="empty">Empty</button>
+          </div>
         </div>
+        <div id="session-user-info" class="form-hint mt-12"></div>
         <button type="button" id="btn-logout" class="btn btn-outline btn-block btn-sm mt-12">Keluar Sesi</button>
       </div>
     </aside>
@@ -145,11 +150,13 @@
           </div>
         </div>
         <div class="topbar-right">
+          <!-- [T-18] Pencarian cepat mencakup menu dan nomor dokumen (PP, PO, BPB, BA, Faktur) -->
           <button type="button" id="btn-open-search" class="search-trigger">
             <span class="search-trigger-label">Cari menu / dokumen...</span>
             <span class="kbd">⌘K</span>
           </button>
-          <select id="role-switcher" class="role-select" title="Ganti Peran Demo (RBAC)">
+          <!-- [T-19] Pergantian peran demo hanya muncul jika DEMO_MODE = true dan sudah login. HAPUS SEBELUM PRODUKSI. -->
+          <select id="role-switcher" class="role-select hidden" title="Ganti Peran Demo (RBAC)">
             <option value="Pemilik SPBU">Pemilik SPBU</option>
             <option value="Pengawas">Pengawas</option>
             <option value="Admin">Admin</option>

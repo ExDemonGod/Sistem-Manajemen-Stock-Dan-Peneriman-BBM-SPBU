@@ -569,6 +569,7 @@ button {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 
 .card-title {
@@ -694,6 +695,11 @@ button {
 .input:focus, .select:focus, .textarea:focus {
   border-color: var(--color-ink);
   background: var(--color-paper);
+}
+
+.input:disabled, .select:disabled, .textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .textarea {
@@ -865,7 +871,7 @@ tbody tr:hover {
 }
 
 .modal-card--wide {
-  max-width: 720px;
+  max-width: 780px;
 }
 
 .modal-header {
@@ -936,6 +942,132 @@ tbody tr:hover {
   background: var(--color-ember);
 }
 
+/* ---------- Tambahan Minimal Perbaikan Temuan (T-02 s/d T-23) ---------- */
+
+/* [T-02, T-07, T-15] Alert inline di dalam halaman/form */
+.inline-alert {
+  padding: 10px 14px;
+  border-radius: var(--radius-nested);
+  border: 1px solid var(--color-hairline);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.inline-alert--danger {
+  border-color: var(--color-ember-border);
+  background: var(--color-ember-bg);
+  color: var(--color-ember);
+}
+
+.form-span-full {
+  grid-column: 1 / -1;
+}
+
+.badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.action-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* [T-06] Catatan asli yang telah dibalik tetap tampil dengan penanda visual */
+.row-reversed td {
+  color: var(--color-mid-gray);
+}
+
+.row-reversed strong {
+  text-decoration: line-through;
+  color: var(--color-mid-gray);
+}
+
+/* [T-18] Sorotan baris dokumen hasil pencarian ⌘K */
+.row-highlight {
+  background: var(--color-canvas) !important;
+  outline: 1px solid var(--color-ink);
+}
+
+.cmd-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-mid-gray);
+  padding: 10px 10px 4px;
+}
+
+/* [T-16] Notifikasi & badge gagal */
+.nav-badge--ember {
+  background: var(--color-ember-bg);
+  color: var(--color-ember);
+  border: 1px solid var(--color-ember-border);
+}
+
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notif-item {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-nested);
+  padding: 14px 16px;
+  background: var(--color-paper);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notif-item--unread {
+  border-left: 3px solid var(--color-ink);
+  background: var(--color-surface-alt);
+}
+
+.notif-item--failed {
+  border-left: 3px solid var(--color-ember);
+}
+
+.notif-meta {
+  font-size: 12px;
+  color: var(--color-mid-gray);
+  margin-top: 4px;
+}
+
+/* [T-17] Pemisah 2 lembar cetak BPB */
+.print-sheet + .print-sheet {
+  margin-top: 20px;
+}
+
+.print-page-break {
+  page-break-before: always;
+}
+
+.print-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+/* [T-14] Sub-section pada tab laporan */
+.report-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  color: var(--color-ink);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -962,7 +1094,7 @@ tbody tr:hover {
   .search-trigger-label {
     display: none;
   }
-  .grid-4, .grid-3, .grid-2, .skeleton-grid {
+  .grid-4, .grid-3, .grid-2, .skeleton-grid, .print-meta-grid {
     grid-template-columns: 1fr;
   }
   .topbar {
@@ -971,11 +1103,17 @@ tbody tr:hover {
   .content-container {
     padding: 16px;
   }
+  .form-span-full {
+    grid-column: auto;
+  }
 }
 
 @media print {
-  .sidebar, .topbar, .modal-footer, .no-print {
+  .sidebar, .topbar, .modal-footer, .no-print, #toast-root {
     display: none !important;
+  }
+  .main-area {
+    margin-left: 0;
   }
   .modal-backdrop {
     position: static;
@@ -986,5 +1124,15 @@ tbody tr:hover {
     box-shadow: none;
     border: none;
     max-width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .print-sheet {
+    border: 1px solid #000;
+    border-radius: 0;
+  }
+  .print-sheet + .print-sheet {
+    margin-top: 0;
   }
 }
