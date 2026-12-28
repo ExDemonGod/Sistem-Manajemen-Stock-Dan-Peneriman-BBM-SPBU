@@ -1,7 +1,3 @@
-/* ==========================================================================
-   SIM-BBM SPBU v1.1 — Logika Interaktif & Data Dummy (script.js)
-   ========================================================================== */
-
 const state = {
   loggedIn: false,
   currentUser: null,
