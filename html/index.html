@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM-BBM SPBU v1.1 — Prototipe UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- CSS dipisahkan agar mudah diubah -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- LAYAR 1: LOGIN, GANTI KATA SANDI AWAL & PEMULIHAN AKUN -->
+  <div id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 22h12"/>
+            <path d="M4 9h10"/>
+            <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>
+            <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>
+          </svg>
+        </div>
+        <h1 id="login-heading" class="login-title">Masuk ke SIM-BBM SPBU</h1>
+        <p id="login-sub" class="login-subtitle">Sistem Manajemen Stok &amp; Penerimaan BBM v1.1</p>
+      </div>
+
+      <div id="login-alert" class="login-alert hidden"></div>
+
+      <!-- Form Login Standar -->
+      <form id="form-login" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="login-username">Username atau Email</label>
+          <input id="login-username" class="input" type="text" placeholder="mis. pemilik@spbu.id" required />
+        </div>
+        <div class="form-group">
+          <div class="form-label">
+            <label for="login-password">Kata Sandi</label>
+            <button type="button" id="btn-show-forgot" class="form-link">Lupa Kata Sandi?</button>
+          </div>
+          <input id="login-password" class="input" type="password" placeholder="Masukkan kata sandi" required />
+          <p class="form-hint">Akun terkunci sementara 15 menit setelah 5x gagal login.</p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+
+      <!-- Form Wajib Ganti Kata Sandi Awal -->
+      <form id="form-first-password" class="hidden" autocomplete="off">
+        <div class="login-alert login-alert--info">
+          Anda menggunakan kata sandi sementara. Wajib buat kata sandi pribadi baru sebelum masuk.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-pass">Kata Sandi Baru</label>
+          <input id="new-pass" class="input" type="password" placeholder="Minimal 8 karakter (huruf & angka)" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirm-pass">Konfirmasi Kata Sandi</label>
+          <input id="confirm-pass" class="input" type="password" placeholder="Ulangi kata sandi baru" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan &amp; Lanjutkan</button>
+        <button type="button" id="btn-cancel-first-pass" class="btn btn-secondary btn-block mt-12">Kembali ke Login</button>
+      </form>
+
+      <!-- Form Lupa Kata Sandi (Khusus Pemilik SPBU) -->
+      <form id="form-forgot" class="hidden" autocomplete="off">
+        <div class="login-alert login-alert--info">
+          Pemulihan mandiri hanya tersedia untuk akun <strong>Pemilik SPBU</strong>. Staf operasional meminta reset kata sandi melalui Pemilik.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">Email Terdaftar Pemilik SPBU</label>
+          <input id="forgot-email" class="input" type="email" placeholder="pemilik@spbu.id" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Kirim Tautan Pemulihan</button>
+        <button type="button" id="btn-back-login" class="btn btn-secondary btn-block mt-12">Kembali ke Login</button>
+      </form>
+
+      <!-- Chip Akses Cepat Demo -->
+      <div class="login-demo">
+        <span class="caption-label">Akses Cepat Demo (Kata sandi: spbu2026)</span>
+        <div class="demo-chip-grid">
+          <button type="button" class="demo-chip" data-demo-user="pemilik@spbu.id">
+            <span>Pemilik SPBU</span><span class="text-muted">↗</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-user="pengawas@spbu.id">
+            <span>Pengawas</span><span class="text-muted">↗</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-user="admin@spbu.id">
+            <span>Admin</span><span class="text-muted">↗</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-user="operator@spbu.id">
+            <span>Operator</span><span class="text-muted">↗</span>
+          </button>
+        </div>
+        <p class="form-hint mt-12">
+          Akun uji tambahan: <code>baru@spbu.id</code> (wajib ganti sandi), <code>nonaktif@spbu.id</code> (soft disable).
+        </p>
+      </div>
+    </div>
+    <p class="login-footer">Tidak ada registrasi mandiri. Akun staf dikelola oleh Pemilik SPBU.</p>
+  </div>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="app-view" class="app-shell hidden">
+    <!-- Sidebar Navigasi -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>
+            <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-brand-name">SIM-BBM SPBU</div>
+          <div class="sidebar-brand-sub">Versi 1.1 · Operasional</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Menu Utama</div>
+      <nav id="sidebar-nav" class="nav-list"></nav>
+
+      <div class="sidebar-footer">
+        <div class="caption-label">Mode Demo Status UI</div>
+        <div class="demo-state-group">
+          <button type="button" class="demo-state-btn active" data-ui-mode="normal">Normal</button>
+          <button type="button" class="demo-state-btn" data-ui-mode="loading">Loading</button>
+          <button type="button" class="demo-state-btn" data-ui-mode="empty">Empty</button>
+        </div>
+        <button type="button" id="btn-logout" class="btn btn-outline btn-block btn-sm mt-12">Keluar Sesi</button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-mobile-menu" class="mobile-menu-btn">Menu</button>
+          <div class="breadcrumb">
+            <span>SIM-BBM</span>
+            <span>/</span>
+            <strong id="breadcrumb-current">Panel Pemilik SPBU</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="btn-open-search" class="search-trigger">
+            <span class="search-trigger-label">Cari menu / dokumen...</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <select id="role-switcher" class="role-select" title="Ganti Peran Demo (RBAC)">
+            <option value="Pemilik SPBU">Pemilik SPBU</option>
+            <option value="Pengawas">Pengawas</option>
+            <option value="Admin">Admin</option>
+            <option value="Operator">Operator</option>
+          </select>
+        </div>
+      </header>
+
+      <main id="main-content" class="content-container"></main>
+    </div>
+  </div>
+
+  <!-- Container Modal & Toast -->
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <!-- JavaScript dipisahkan agar mudah diubah -->
+  <script src="script.js"></script>
+</body>
+</html>
